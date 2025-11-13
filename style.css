@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fira Code', monospace;
+    background-color: #000000;
+    color: #00FF41;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Binary Canvas Background */
+#binary-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Logo Container */
+.logo-container {
+    position: fixed;
+    top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.logo {
+    font-size: 3rem;
+    color: #FFD700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    animation: logoGlow 2s ease-in-out infinite;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.left-logo {
+    animation-delay: 0s;
+}
+
+.right-logo {
+    animation-delay: 1s;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        transform: scale(1.05);
+    }
+}
+
+/* Classified Stamp */
+.classified-stamp {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.classified-stamp span {
+    display: inline-block;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255, 0, 0, 0.1);
+    border: 4px solid rgba(255, 0, 0, 0.15);
+    padding: 20px 60px;
+    letter-spacing: 10px;
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+/* Invitation Wrapper */
+.invitation-wrapper {
+    position: relative;
+    z-index: 50;
+    width: 100%;
+    max-width: 900px;
+    margin: 60px auto 60px auto; /* add margin for spacing from top/bottom */
+    padding: 40px 0;
+    animation: slideUp 0.8s ease-out;
+}
+
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Invitation Container */
+.invitation-container {
+    background: rgba(10, 10, 10, 0.95);
+    border: 3px solid #00FF41;
+    border-radius: 2px;
+    padding: 60px 50px;
+    box-shadow: 
+        0 0 50px rgba(0, 255, 65, 0.3),
+        inset 0 0 30px rgba(0, 255, 65, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.invitation-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 65, 0.03) 50%, transparent 70%);
+    pointer-events: none;
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Header Decoration */
+.header-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.line-left,
+.line-right,
+.line-bottom {
+    flex-grow: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00FF41, transparent);
+}
+
+.header-text {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: #00FF41;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.footer-text {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #888;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+}
+
+/* Invitation Content */
+.invitation-content {
+    position: relative;
+    z-index: 2;
+}
+
+.classified-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #00FF41;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+    }
+    50% {
+        text-shadow: 0 0 40px rgba(0, 255, 65, 0.9);
+    }
+}
+
+.sealed-section {
+    margin: 40px 0;
+}
+
+.opening-text {
+    font-size: 1.3rem;
+    color: #00FF41;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.narrative-text {
+    font-size: 1.05rem;
+    color: #00FF41;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    text-align: justify;
+    border-left: 3px solid rgba(0, 255, 65, 0.3);
+    padding-left: 20px;
+    animation: fadeInText 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.narrative-text:nth-of-type(2) {
+    animation-delay: 0.2s;
+}
+
+.narrative-text:nth-of-type(3) {
+    animation-delay: 0.4s;
+}
+
+.narrative-text:nth-of-type(4) {
+    animation-delay: 0.6s;
+}
+
+.narrative-text:nth-of-type(5) {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mission Details */
+.mission-details {
+    background: rgba(0, 255, 65, 0.05);
+    border: 2px solid rgba(0, 255, 65, 0.2);
+    border-radius: 2px;
+    padding: 30px;
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    color: #FFD700;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.closing-text {
+    font-size: 1.2rem;
+    color: #00FF41;
+    text-align: center;
+    margin-top: 40px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 40px;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn i {
+    font-size: 1.2rem;
+}
+
+.btn-accept {
+    background: transparent;
+    color: #00FF41;
+    border-color: #00FF41;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.btn-accept:hover {
+    background: rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.6);
+    transform: translateY(-3px);
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+}
+
+.btn-accept:active {
+    transform: translateY(-1px);
+}
+
+/* Footer Decoration */
+.footer-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .invitation-wrapper {
+        padding: 20px;
+    }
+
+    .invitation-container {
+        padding: 40px 25px;
+    }
+
+    .classified-title {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+    }
+
+    .narrative-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .mission-details {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .logo-container {
+        padding: 0 20px;
+    }
+
+    .classified-stamp span {
+        font-size: 4rem;
+        padding: 10px 30px;
+        letter-spacing: 5px;
+    }
+}
